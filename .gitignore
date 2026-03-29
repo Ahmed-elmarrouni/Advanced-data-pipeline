@@ -1,4 +1,24 @@
-.venv/
-.pytest_cache/
+# Environments
+venv/
+env/
+
+# Secrets
 .env
+
+# Python Cache
 __pycache__/
+*.pyc
+*.pyo
+.pytest_cache/
+
+# Data & Generated Files
+data/raw/*
+data/processed/*
+data/exports/*
+*.parquet
+*.csv
+*.xlsx
+*.xml
+
+# OS Files
+.DS_Store

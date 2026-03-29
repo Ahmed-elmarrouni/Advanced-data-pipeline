@@ -6,7 +6,8 @@ services:
     env_file:
       - .env
     ports:
-      - "${POSTGRES_PORT}:5432"
+      # Map Mac port 5433 to Container port 5432
+      - "5433:5432"
     volumes:
       - pgdata:/var/lib/postgresql/data
       - ./sql/seed.sql:/docker-entrypoint-initdb.d/seed.sql

@@ -1,0 +1,11 @@
+fastapi
+uvicorn
+pydantic
+pandas
+pyarrow
+sqlalchemy
+psycopg2-binary
+pytest
+openpyxl
+lxml
+python-dotenv
