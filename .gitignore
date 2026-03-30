@@ -12,13 +12,8 @@ __pycache__/
 .pytest_cache/
 
 # Data & Generated Files
-data/raw/*
-data/processed/*
+
 data/exports/*
-*.parquet
-*.csv
-*.xlsx
-*.xml
 
 # OS Files
 .DS_Store
