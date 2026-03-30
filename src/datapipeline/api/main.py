@@ -2,6 +2,7 @@ from fastapi import FastAPI, HTTPException
 import pandas as pd
 import logging
 from src.datapipeline.storage.postgres import get_engine
+from fastapi.middleware.cors import CORSMiddleware
 
 # Setup logging
 logger = logging.getLogger(__name__)
@@ -11,6 +12,15 @@ app = FastAPI(
     title="Data Platform API",
     description="API to serve streaming analytics metrics.",
     version="1.0.0",
+)
+
+# I Added this block to allow my FE to fetch data
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=["*"],
+    allow_credentials=True,
+    allow_methods=["*"],
+    allow_headers=["*"],
 )
 
 # Global database engine
@@ -45,7 +55,7 @@ def get_top_artists():
         FROM listen_events
         GROUP BY artist_name
         ORDER BY total_listen_time_seconds DESC
-        LIMIT 10;
+        LIMIT 100;
     """
     try:
         df = pd.read_sql(query, engine)

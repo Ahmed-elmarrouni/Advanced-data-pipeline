@@ -35,7 +35,7 @@ class AnalyticsReporter:
             FROM listen_events
             GROUP BY artist_name
             ORDER BY total_listen_time_seconds DESC
-            LIMIT 10;
+            LIMIT 100;
         """
         try:
             df = pd.read_sql(query, self.engine)

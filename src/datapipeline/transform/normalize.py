@@ -14,11 +14,11 @@ def normalize_events(events: List[ListenEvent]) -> List[Dict[str, Any]]:
         normalized_row = event.model_dump()
 
         # Example of a business normalization rule:
-        # Ensure all country names are properly capitalized
+        # I Ensure all country names are properly capitalized
         if normalized_row.get("country"):
             normalized_row["country"] = str(normalized_row["country"]).title()
 
-        # Ensure datetimes are strictly strings for easier cross-platform saving
+        # I Ensure datetimes are strictly strings for easier cross-platform saving
         # (Postgres/Parquet will parse them back seamlessly)
         normalized_row["listened_at"] = normalized_row["listened_at"].isoformat()
         if normalized_row["ingestion_timestamp"]:

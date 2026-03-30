@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Music Streaming Analytics</title>
+        <link rel="stylesheet" href="style.css">
+        <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    </head>
+    <body>
+        <header class="topbar">
+            <h1>Data Platform Dashboard</h1>
+            <div id="api-status" class="status badge">Checking API...</div>
+        </header>
+
+        <div class="controls">
+            <div class="filter-group">
+                <label>Show Top:</label>
+                <button class="filter-btn active" data-limit="5">5</button>
+                <button class="filter-btn" data-limit="10">10</button>
+                <button class="filter-btn" data-limit="50">All</button>
+            </div>
+        </div>
+
+        <main class="dashboard-grid">
+            <section class="card col-span-2">
+                <h2>Top Artists by Listen Time</h2>
+                <div class="chart-container">
+                    <canvas id="artistsChart"></canvas>
+                </div>
+            </section>
+
+            <section class="card">
+                <h2>Device Usage Distribution</h2>
+                <div class="chart-container">
+                    <canvas id="devicesChart"></canvas>
+                </div>
+            </section>
+
+            <section class="card col-span-3">
+                <div class="table-header">
+                    <h2>Geographic Insights</h2>
+                    <input type="text" id="searchCountry"
+                        placeholder="Search by country...">
+                </div>
+                <div class="table-container">
+                    <table id="geoTable">
+                        <thead>
+                            <tr>
+                                <th>Country</th>
+                                <th>Unique Users</th>
+                                <th>Total Streams</th>
+                                <th>Avg Listen Time (s)</th>
+                            </tr>
+                        </thead>
+                        <tbody id="geoTableBody">
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+        </main>
+
+        <script src="script.js"></script>
+    </body>
+</html>

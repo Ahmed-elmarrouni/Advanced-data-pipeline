@@ -20,16 +20,16 @@ def validate_data(
 
     for i, row in enumerate(raw_data):
         try:
-            # Inject metadata before validation
+            # I Inject metadata before validation
             row["source_type"] = source_type
             row["ingestion_timestamp"] = ingestion_time
 
-            # Attempt to validate and create the Pydantic model
+            # I Attempt to validate and create the Pydantic model
             valid_event = ListenEvent(**row)
             valid_records.append(valid_event)
 
         except ValidationError as e:
-            # Isolate and log the invalid line without crashing the pipeline
+            # I Isolate and log the invalid line without crashing the pipeline
             logger.warning(f"Validation error in {source_type} at row {i}: {e}")
             invalid_records.append({"row_index": i, "raw_data": row, "error": str(e)})
         except Exception as e:

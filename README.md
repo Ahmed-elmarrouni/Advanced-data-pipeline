@@ -122,3 +122,19 @@ You can then view the interactive API documentation by opening your browser and 
 ```bash
 python -m pytest
 ```
+
+## Dashboard Previews
+
+Here are some visual previews of the frontend analytics dashboard built on top of the FastAPI backend. It fetches data dynamically and renders it using Chart.js.
+
+**Dashboard Overview**
+![Dashboard Overview](images/Dashboard_Overview.png)
+
+**Top Artists by Listen Time**
+![Top Artists](images/Top%20Artists%20by%20Listen%20Time.png)
+
+**Device Usage Distribution**
+![Device Usage](images/Device%20Usage%20Distribution.png)
+
+**Geographic Insights**
+![Geographic Insights](images/Geographic%20Insights.png)
