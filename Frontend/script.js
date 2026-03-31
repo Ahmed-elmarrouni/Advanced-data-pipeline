@@ -1,10 +1,17 @@
-const API_BASE_URL = 'http://127.0.0.1:8000';
+// const API_BASE_URL = 'http://127.0.0.1:8000';
+
+// This allows the frontend to talk to the API regardless of the host
+const API_BASE_URL = window.location.hostname === 'localhost'
+    ? 'http://localhost:8001'
+    : `http://${window.location.hostname}:8001`;
+
+
 
 let artistsChartInstance = null;
 let devicesChartInstance = null;
 let globalArtistsData = [];
 let globalGeoData = [];
-let currentLimit = 5;
+let currentLimit = 3;
 
 // Rich color palette for charts
 const colors = [

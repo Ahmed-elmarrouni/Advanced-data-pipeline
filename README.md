@@ -123,12 +123,36 @@ You can then view the interactive API documentation by opening your browser and 
 python -m pytest
 ```
 
+**1. Start the entire infrastructure:**
+This command will start the database, run the data ingestion pipeline, generate the reports, start the FastAPI server, and host the frontend dashboard automatically.
+
+```bash
+docker-compose up --build -d
+```
+
+2. View the Dashboard (Frontend):
+   Open your browser and go to:
+
+http://localhost:8081
+
+3. View the API Documentation (Backend):
+   Open your browser and go to:
+
+http://localhost:8001/docs
+
+4. Run the automated tests:
+   If you want to run the test suite inside the container:
+
+```Bash
+docker exec -it pipeline_api pytest
+```
+
 ## Dashboard Previews
 
 Here are some visual previews of the frontend analytics dashboard built on top of the FastAPI backend. It fetches data dynamically and renders it using Chart.js.
 
 **Dashboard Overview**
-![Dashboard Overview](images/Dashboard_Overview.png)
+![Dashboard Overview](images/Dashboard_UI.png)
 
 **Top Artists by Listen Time**
 ![Top Artists](images/Top%20Artists%20by%20Listen%20Time.png)
@@ -138,3 +162,6 @@ Here are some visual previews of the frontend analytics dashboard built on top o
 
 **Geographic Insights**
 ![Geographic Insights](images/Geographic%20Insights.png)
+
+**Docs**
+![document](images/docs.png)
